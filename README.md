@@ -1,97 +1,99 @@
-# Kapsa
+<p align="center">
+  <img src="assets/icon.png" width="128" alt="Kapsa Icon" />
+</p>
 
-[English](#english) · [Русский](#русский)
+<h1 align="center">Kapsa</h1>
 
----
+<p align="center">
+  <strong>Нативный архиватор для macOS с раздельной архивацией и шифрованием AES-256</strong><br/>
+  <em>Fast, native macOS archiver with per-file hierarchical archiving and AES-256 encryption</em>
+</p>
 
-<a id="english"></a>
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-13.0%2B-333333?style=flat&logo=apple" alt="macOS 13.0+" />
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?style=flat&logo=swift&logoColor=white" alt="SwiftUI" />
+  <img src="https://img.shields.io/badge/Crypto-AES--256-0A84FF?style=flat" alt="AES-256" />
+  <img src="https://img.shields.io/badge/Version-1.0.0-2EA44F?style=flat" alt="Version 1.0.0" />
+</p>
 
-## English
-
-**Kapsa** is a native macOS archiver built with Swift and SwiftUI, featuring single-archive packing, per-file hierarchical archiving, batch extraction, AES-256 encryption, and a clean dual-theme interface.
-
-### Features
-
-- **Archiving Modes**:
-  - **Single Archive**: packs all selected files and folders into one archive (`.zip`, `.7z`, `.rar`).
-  - **Separate Archives**: recursively traverses the selected folder and packs each file into its own archive (e.g., `folder/sub/doc.pdf.7z`), recreating the original directory hierarchy in `<Folder>_archived`.
-- **Batch Extraction**:
-  - Extracts single archives or recursively unpacks entire folders of archives (`.zip`, `.7z`, `.rar`) while preserving directory structure in `<Folder>_extracted`.
-- **Supported Formats**:
-  - **ZIP** — with AES-256 encryption support.
-  - **7-Zip (`.7z`)** — LZMA2 compression and encrypted headers (`-mhe=on`).
-  - **RAR (`.rar`)** — full extraction via `7za` / `bsdtar`; archive creation when RARLAB `rar` CLI is installed.
-- **Security & Verification**:
-  - Unified password for batch encryption and decryption.
-  - Optional CRC32 / SHA256 integrity verification and configurable CPU thread count (`1`, `2`, `4`, `8`).
-- **Modern Native UI**:
-  - Animated mode preview inside the drop zone so each mode is clear at a glance.
-  - Drag & Drop for files, folders, and archives.
-  - **Dark** (matte graphite) and **Light** (warm cream & taupe) themes, plus instant **RU | EN** language switching.
-  - Real-time progress sheet with file counters, operation log, and quick reveal in Finder.
-
-### Requirements & Build from Source
-
-- macOS 13.0+
-- Xcode Command Line Tools (`swiftc`)
-
-```bash
-./build.sh
-```
-
-The script compiles the Swift sources into `build/Kapsa.app` and signs the bundle. Copy it to `/Applications` to install:
-
-```bash
-cp -R build/Kapsa.app /Applications/
-```
-
-### License
-
-[MIT](LICENSE)
+<p align="center">
+  <a href="#русский">🇷🇺 Русский</a> &nbsp;·&nbsp; <a href="#english">🇬🇧 English</a>
+</p>
 
 ---
 
 <a id="русский"></a>
 
-## Русский
+## 🇷🇺 Русский
 
-**Kapsa** — нативный архиватор для macOS на Swift и SwiftUI с поддержкой упаковки в один общий архив, раздельной архивации каждого файла с сохранением иерархии папок, пакетной распаковки и шифрования AES-256.
+**Kapsa** — лёгкий нативный архиватор для macOS на Swift и SwiftUI (образ `.dmg` всего ~2.4 МБ, без Electron и тяжёлых рантаймов). Создан для быстрой классической упаковки, пофайловой архивации с сохранением структуры каталогов и пакетной распаковки.
 
-### Основные возможности
+### Ключевые преимущества
 
-- **Режимы архивации**:
-  - **Один архив**: классическая упаковка выбранных файлов или папки в один общий архив (`.zip`, `.7z`, `.rar`).
-  - **Отдельные архивы**: рекурсивно обходит выбранную папку и упаковывает каждый файл в собственный архив (например, `folder/sub/doc.pdf.7z`), полностью воссоздавая структуру подкаталогов в `<Папка>_archived`.
-- **Пакетная распаковка с сохранением иерархии**:
-  - Распаковка одиночных архивов или целых папок с архивами (`.zip`, `.7z`, `.rar`) с восстановлением исходной структуры каталогов в `<Папка>_extracted`.
-- **Поддерживаемые форматы**:
-  - **ZIP** — с поддержкой шифрования AES-256.
-  - **7-Zip (`.7z`)** — сжатие LZMA2 и шифрование заголовков (`-mhe=on`).
-  - **RAR (`.rar`)** — полная распаковка через `7za` / `bsdtar`; создание архивов RAR при наличии установленной утилиты RARLAB `rar`.
-- **Безопасность и контроль**:
-  - Единый пароль для пакетного шифрования и расшифровки.
-  - Настройка количества потоков (`1`, `2`, `4`, `8`) и проверка целостности **CRC32 / SHA256**.
-- **Современный интерфейс macOS**:
-  - Наглядная анимация режимов в зоне перетаскивания.
-  - Drag & Drop для файлов, папок и архивов.
-  - **Тёмная** (матовый графит) и **Светлая** (тёплые кремово-коричневые тона) темы, а также мгновенное переключение языка **RU | EN**.
-  - Окно прогресса в реальном времени, журнал операций и быстрый переход в Finder по завершении.
+- **Раздельная архивация каждого файла с сохранением иерархии папок**  
+  В отличие от стандартных архиваторов, которые упаковывают папку только целиком, Kapsa умеет рекурсивно сжимать **каждый файл в отдельный архив** (например, `folder/sub/doc.pdf.7z`), полностью воссоздавая исходную структуру подкаталогов в `<Папка>_archived`. Идеально для облачных дисков, выборочных бэкапов и отправки больших каталогов пофайлово.
+- **Пакетная распаковка со вложенной структурой**  
+  Перетащите целую папку с десятками вложенных архивов `.zip`, `.7z` или `.rar` — Kapsa сама найдёт и распакует их за один проход в `<Папка>_extracted`, сохранив исходную иерархию каталогов.
+- **Шифрование AES-256 с единым паролем**  
+  Один пароль автоматически применяется ко всем создаваемым отдельным архивам или ко всей серии зашифрованных архивов при распаковке. Поддержка **7-Zip (`.7z`)** с LZMA2 и шифрованием заголовков (`-mhe=on`), **ZIP** (AES-256) и распаковки **RAR** (создание `.rar` поддерживается при наличии CLI-утилиты RARLAB `rar`).
+- **Контроль скорости и целостности**  
+  Выбор числа потоков процессора (`1`, `2`, `4`, `8`) и встроенная проверка контрольных сумм **CRC32 / SHA256**.
+- **Современный интерфейс с двумя темами (RU / EN)**  
+  Наглядная анимация в зоне перетаскивания сразу показывает разницу между режимами. Доступны **Тёмная** (матовый графит) и **Светлая** (тёплые кремово-коричневые тона) темы, мгновенное переключение языка **RU | EN**, журнал операций в реальном времени и быстрый переход в Finder.
 
-### Требования и сборка из исходников
+### Установка
+
+1. Скачайте **`Kapsa-1.0.0.dmg`** со страницы [Releases](https://github.com/alexratbor/Kapsa/releases).
+2. Перетащите **Kapsa.app** в папку **Applications**.
+3. При первом запуске (ad-hoc подпись): правый клик по **Kapsa.app → Открыть**.
+
+### Сборка из исходников
 
 - macOS 13.0+
 - Xcode Command Line Tools (`swiftc`)
 
 ```bash
 ./build.sh
-```
-
-Скрипт компилирует проект в `build/Kapsa.app` и подписывает бандл. Для установки скопируйте приложение в `/Applications`:
-
-```bash
 cp -R build/Kapsa.app /Applications/
 ```
 
-### Лицензия
+---
+
+<a id="english"></a>
+
+## 🇬🇧 English
+
+**Kapsa** is a lightweight, native Swift/SwiftUI archiver for macOS (only ~2.4 MB DMG — no Electron or heavy runtimes), built for fast single-archive compression, per-file hierarchical archiving, and batch extraction.
+
+### Key Advantages
+
+- **Per-File Archiving with Full Folder Hierarchy**  
+  Unlike standard archivers that only pack a whole folder into one blob, Kapsa recursively compresses **each file into its own archive** (e.g. `folder/sub/doc.pdf.7z`) while recreating the exact directory tree in `<Folder>_archived`. Ideal for cloud sync, selective backups, and sharing large trees file by file.
+- **Batch Extraction Preserving Structure**  
+  Drop an entire directory filled with nested `.zip`, `.7z`, and `.rar` archives — Kapsa discovers and unpacks all of them in one pass into `<Folder>_extracted`, keeping the original folder layout intact.
+- **Strong AES-256 Security with Unified Password**  
+  Enter one password and apply it across an entire batch of separate archives or encrypted extractions. Supports **7-Zip (`.7z`)** with LZMA2 and encrypted headers (`-mhe=on`), **ZIP** with AES-256, and **RAR** extraction (plus creation when RARLAB `rar` CLI is installed).
+- **Performance & Integrity Control**  
+  Choose CPU thread count (`1`, `2`, `4`, `8`) and enable optional **CRC32 / SHA256** checksum verification.
+- **Clean, Dual-Theme Native UI (EN / RU)**  
+  Live drop-zone animation shows how each mode works at a glance. Includes **Dark** (matte graphite) and **Light** (warm cream & taupe) themes, instant **RU | EN** switching, real-time progress with operation logs, and quick reveal in Finder.
+
+### Installation
+
+1. Download **`Kapsa-1.0.0.dmg`** from [Releases](https://github.com/alexratbor/Kapsa/releases).
+2. Drag **Kapsa.app** into **Applications**.
+3. On first launch (ad-hoc signed): right-click **Kapsa.app → Open**.
+
+### Build from Source
+
+- macOS 13.0+
+- Xcode Command Line Tools (`swiftc`)
+
+```bash
+./build.sh
+cp -R build/Kapsa.app /Applications/
+```
+
+### License
 
 [MIT](LICENSE)
