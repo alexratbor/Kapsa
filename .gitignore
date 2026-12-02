@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Build & Xcode
+build/
+*.xcuserstate
+*.xcuserdatad/
+DerivedData/
+.swiftpm/
+
+# Backups & logs
+.backups/
+backups/
+*.log
+
+# IDE & Environment
+.vscode/
+.idea/
+.env
